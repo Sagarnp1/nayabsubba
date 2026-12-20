@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>नायब सुब्बा तयारी</title>
+<meta name="claude:search" content="A study website for the Koshi Province Nayab Subba (5th level) first paper exam. It lists all fifteen syllabus units with how many questions and marks each carries in the exam, with notes-and-answers PDFs to open or download. The first unit is free; the rest unlock with a promo code. Crimson and blue Himalayan design, like a course library or exam prep portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1222);--ink:light-dark(#141a2b,#eef1f8);--mut:light-dark(#566079,#a6afc6);--red:#c8102e;--blue:#003893;--deep:light-dark(#0b2a6b,#0a1a3f);--card:light-dark(#f4f6fb,#141c33);--line:light-dark(#dfe4ef,#26304d);--gold:#f2b705}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,"Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav b{font-size:20px;font-weight:800;margin-right:auto}
+nav a{text-decoration:none;font-weight:600;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+header{background:linear-gradient(180deg,var(--blue) 0%,#0a4bb8 62%,var(--red) 62.2%,var(--red) 100%);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;position:relative;z-index:1}
+header svg.mt{position:absolute;left:0;right:0;bottom:37%;width:100%;height:auto;z-index:0}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800}
+.lead{font-size:18px;max-width:34em;opacity:.95;margin:0 0 20px}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin:0 0 22px}
+.stats div b{display:block;font-size:30px;font-weight:800;line-height:1}
+.stats div span{font-size:14px;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;border:0;font:700 17px Mukta,sans-serif;cursor:pointer;text-decoration:none}
+.btn.w{background:#fff;color:var(--blue)}
+.btn.r{background:var(--red);color:#fff}
+.btn.g{background:var(--gold);color:#1b1400}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chart{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px 22px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.chart h2{font-size:20px;margin:0 0 2px}
+.chart p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:15px;padding:2px 0}
+.row .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:7px}
+.row b{text-align:right}
+.tot{display:flex;justify-content:space-between;border-top:2px solid var(--line);margin-top:10px;padding-top:8px;font-weight:800}
+h2.sec{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 24px;max-width:46em}
+.lock{background:var(--deep);color:#fff}
+.lock .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.lock h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 6px;line-height:1.1}
+.lock p{margin:0;opacity:.9}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 200px;min-height:48px;border-radius:12px;border:2px solid #3b5bb0;background:#0f2257;color:#fff;font:600 17px Mukta,sans-serif;padding:0 14px}
+input::placeholder{color:#9fb0dc}
+#msg{flex-basis:100%;min-height:24px;font-weight:600}
+.ok{color:#8ff0b0}.bad{color:#ffb3ad}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{color:#fff;padding:16px 18px 14px;position:relative}
+.card .top small{font-weight:600;opacity:.9}
+.card .top h3{margin:2px 0 0;font-size:22px;line-height:1.15}
+.card .top .num{position:absolute;right:14px;top:8px;font-size:40px;font-weight:800;opacity:.25}
+.card .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .en{color:var(--mut);font-size:14px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.chips span.m{background:var(--red);border-color:var(--red);color:#fff}
+.card .act{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.card .act .btn{flex:1;min-height:44px;font-size:16px;padding:0 12px}
+.card.locked .act .btn{background:var(--line);color:var(--mut);pointer-events:none}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:0 8px;margin-left:6px;vertical-align:middle}
+.tag.free{background:var(--gold);color:#1b1400}
+.tag.lk{background:#0006;color:#fff}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+.big .card .top{padding:20px 22px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.tips div{border-top:4px solid var(--red);padding-top:10px}
+.tips b{display:block;font-size:19px}
+[hidden]{display:none!important}
+.btn.dl{background:var(--blue);color:#fff}
+#viewer{position:fixed;inset:0;z-index:20;background:#0b1020;color:#fff;display:flex;flex-direction:column}
+#viewer[hidden]{display:none}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px max(2vw,12px);background:var(--blue)}
+.vbar b{flex:1 1 220px;font-size:18px}
+.vctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.vb{min-width:44px;min-height:44px;border:0;border-radius:10px;background:#ffffff22;color:#fff;font:800 22px Mukta,sans-serif;cursor:pointer}
+.vb:focus-visible{outline:3px solid var(--gold)}
+#pg{min-width:5.5em;text-align:center;font-weight:700}
+#go{flex:0 0 5.5em;min-height:44px;border-radius:10px;border:0;background:#ffffff22;color:#fff;font:600 16px Mukta,sans-serif;padding:0 8px}
+.vctl .btn{min-height:44px;font-size:16px;padding:0 14px}
+#vb{flex:1;overflow:auto;padding:8px;text-align:center}
+#cv{background:#fff;border-radius:6px;box-shadow:0 8px 30px #0008;max-width:none}
+#vs{margin:40px auto;font-size:18px}
+footer{background:var(--blue);color:#fff;font-size:15px}
+footer p{margin:4px 0;opacity:.9}
+@media(max-width:820px){header .wrap,.lock .wrap{grid-template-columns:minmax(0,1fr)}header{background:linear-gradient(180deg,var(--blue) 0%,#0a4bb8 45%,var(--red) 45.2%)}header svg.mt{bottom:55%}.row{grid-template-columns:7.6em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:no-preference){.row .bar i{animation:g .9s ease-out both}@keyframes g{from{width:0}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>नासु तयारी</b><a href="#marks">अङ्कभार</a><a href="#units">एकाइ PDF</a><a href="#mock">मोडेल सेट</a><a href="#unlock">अनलक</a></div></nav>
+
+<header class="band">
+<svg class="mt" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 260 L0 170 L120 120 L210 150 L330 60 L420 130 L520 90 L610 140 L720 30 L800 110 L900 70 L1010 140 L1110 80 L1220 150 L1330 100 L1440 140 L1440 260Z" fill="#2c63c9" opacity=".3"/>
+<path d="M720 30 L760 72 L742 70 L728 84 L712 66 L690 70Z M330 60 L362 92 L344 88 L330 100 L316 86 L300 90Z M1110 80 L1140 108 L1122 106 L1110 118 L1098 104 L1080 108Z" fill="#fff" opacity=".35"/>
+<path d="M0 260 L0 210 L160 170 L300 200 L460 150 L600 195 L760 160 L920 205 L1080 165 L1240 200 L1440 170 L1440 260Z" fill="#c8102e"/>
+</svg>
+<div class="wrap">
+<div>
+<h1>नायब सुब्बा प्रथम पत्र — सम्पूर्ण तयारी</h1>
+<p class="lead">कोशी प्रदेश लोक सेवा आयोग, सहायकस्तर पाँचौँ तह (प्रशासन, सामान्य प्रशासन, लेखा, राजस्व)। हरेक एकाइको सारांश नोट र उत्तरसहितका प्रश्न, परीक्षामा कति अङ्क आउँछ सहित।</p>
+<div class="stats">
+<div><b>१५</b><span>एकाइ PDF</span></div>
+<div><b>८,२६५</b><span>प्रश्नोत्तर</span></div>
+<div><b>२०</b><span>मोडेल सेट</span></div>
+<div><b>१००</b><span>पूर्णाङ्क</span></div>
+</div>
+<a class="btn w" href="#units">PDF हेर्नुहोस्</a>
+</div>
+<div class="chart" id="marks">
+<h2>कुन एकाइबाट कति अङ्क?</h2>
+<p>५० प्रश्न × २ अङ्क • उत्तीर्णाङ्क ४० • गलत उत्तरमा २०% कट्टा</p>
+<div id="bars"></div>
+<div class="tot"><span>जम्मा (सामान्य ज्ञान ७० + बौद्धिक ३०)</span><span>१००</span></div>
+</div>
+</div>
+</header>
+
+<section class="lock band" id="unlock">
+<div class="wrap">
+<div>
+<h2 id="lockh">पहिलो एकाइ निःशुल्क। बाँकी सबै प्रोमो कोडले खुल्छ।</h2>
+<p id="lockp">प्रोमो कोड हालेपछि सबै १४ एकाइ, २० मोडेल सेट र सम्पूर्ण बन्डल PDF खुल्छन्। यही ब्राउजरमा सम्झिइन्छ।</p>
+</div>
+<form id="f" autocomplete="off">
+<input id="code" name="promo" placeholder="प्रोमो कोड लेख्नुहोस्" aria-label="प्रोमो कोड">
+<button class="btn g" type="submit">अनलक गर्नुहोस्</button>
+<div id="msg" role="status"></div>
+</form>
+</div>
+</section>
+
+<section class="band" id="units">
+<div class="wrap">
+<h2 class="sec">एकाइअनुसार नोट र प्रश्नोत्तर</h2>
+<p class="sub">प्रत्येक PDF: रङ्गीन सारांश नोट → उत्तर दायाँपट्टि भएका ५००+ प्रश्न (सजिलो, मध्यम, कठिन)। रातो चिप = परीक्षामा आउने अङ्क।</p>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="band" id="mock" style="background:var(--card)">
+<div class="wrap">
+<h2 class="sec">मोडेल सेट र सम्पूर्ण बन्डल</h2>
+<p class="sub">आयोगकै एकाइगत अङ्कभार अनुसार बनाइएका २० वटा पूर्ण सेट (प्रत्येक ५० बहुवैकल्पिक प्रश्न, ४५ मिनेट)। यी आयोगका वास्तविक पुराना प्रश्नपत्र होइनन्, अभ्यासका लागि मोडेल सेट हुन्।</p>
+<div class="big" id="big"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2 class="sec">अङ्क बढाउने तरिका</h2>
+<div class="tips">
+<div><b>बौद्धिक परीक्षणबाट ३० अङ्क</b>श्रेणी, सङ्केत, प्रतिशत, ऐना प्रतिबिम्ब — सूत्र याद गरेपछि सबैभन्दा छिटो अङ्क आउने भाग।</div>
+<div><b>समसामयिकमा १० अङ्क</b>एकाइ १.९ मा सबैभन्दा धेरै प्रश्न। परीक्षाअघि पछिल्लो ६ महिनाका समाचार थप्नुहोस्।</div>
+<div><b>नेगेटिभ मार्किङ</b>दुई विकल्प हटाउन सके मात्र अनुमान गर्नुहोस्; नत्र खाली छोड्नुहोस्।</div>
+<div><b>दैनिक एक मोडेल सेट</b>४५ मिनेट घडी राखेर गर्नुहोस्; ६० माथि ल्याउने लक्ष्य राख्नुहोस्।</div>
+</div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">
+<p><b>नासु तयारी</b> — स्वतन्त्र अध्ययन सामग्री; आयोगको आधिकारिक प्रकाशन होइन।</p>
+<p>पाठ्यक्रम: प्रदेश लोक सेवा आयोग, कोशी प्रदेश (२०८३/८/१५ देखि लागू)। समसामयिक तथ्य सन् २०२६ मध्यसम्मका हुन्।</p>
+</div></footer>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
+<div class="vbar">
+<b id="vt"></b>
+<span class="vctl">
+<button class="vb" id="vp" type="button" aria-label="अघिल्लो पृष्ठ">‹</button>
+<span id="pg">–</span>
+<button class="vb" id="vn" type="button" aria-label="अर्को पृष्ठ">›</button>
+<input id="go" type="number" min="1" inputmode="numeric" placeholder="पृष्ठ" aria-label="पृष्ठ नम्बरमा जानुहोस्">
+<button class="vb" id="zo" type="button" aria-label="सानो">−</button>
+<button class="vb" id="zi" type="button" aria-label="ठूलो">+</button>
+<button class="btn g" id="vdl" type="button" hidden>डाउनलोड</button>
+<button class="btn w" id="vx" type="button">बन्द</button>
+</span>
+</div>
+<div id="vb"><p id="vs">लोड हुँदै…</p><canvas id="cv"></canvas></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+{
+const N=s=>String(s).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const U=[
+["1.1","भूगोल","World & Nepal geography",4,550,"#0f766e","01.pdf"],
+["1.2","इतिहास","World & Nepal history",4,512,"#9f1239","02.pdf"],
+["1.3","सामाजिक-सांस्कृतिक अवस्था","Society, culture, heritage",3,526,"#7e22ce","03.pdf"],
+["1.4","आर्थिक अवस्था","Infrastructure & development",3,506,"#b45309","04.pdf"],
+["1.5","कोशी प्रदेश","Koshi Province",2,509,"#1d4ed8","05.pdf"],
+["1.6","विज्ञान, प्रविधि र स्वास्थ्य","Science, technology, health",3,517,"#0e7490","06.pdf"],
+["1.7","पारिस्थितिक प्रणाली र वातावरण","Ecosystem & environment",3,507,"#15803d","07.pdf"],
+["1.8","UN, सार्क, बिमस्टेक, आसियान","International organisations",2,504,"#4338ca","08.pdf"],
+["1.9","समसामयिक घटना","Current affairs",5,521,"#a21caf","09.pdf"],
+["1.10","अर्थतन्त्र, योजना र SDG","Economy, plans, SDGs",2,502,"#c2410c","10.pdf"],
+["1.11","नेपाली व्याकरण","Nepali grammar",2,545,"#b91c1c","11.pdf"],
+["1.12","English","Grammar & vocabulary",2,504,"#1e3a8a","12.pdf"],
+["2.1","शाब्दिक तार्किक परीक्षण","Verbal reasoning",5,705,"#6d28d9","13.pdf"],
+["2.2","मात्रात्मक तार्किक परीक्षण","Quantitative aptitude",5,805,"#a16207","14.pdf"],
+["2.3","अशाब्दिक तार्किक परीक्षण","Non-verbal reasoning",5,552,"#db2777","15.pdf"]];
+const B=[
+["२० मोडेल सेट","कोशी ढाँचाका पूर्ण प्रश्नपत्र — १,००० MCQ, उत्तर र व्याख्या सहित","#0b2a6b","16.pdf","११० पृष्ठ"],
+["सम्पूर्ण बन्डल — भाग १","सामान्य ज्ञानका सबै १२ एकाइ (१.१–१.१२), बुकमार्क सहित","#c8102e","all-1.pdf","२८४ पृष्ठ"],
+["सम्पूर्ण बन्डल — भाग २","बौद्धिक परीक्षणका ३ एकाइ (२.१–२.३) र २० मोडेल सेट","#9f1239","all-2.pdf","२६२ पृष्ठ"]];
+const KEY='nasu-unlocked';
+let open=false;
+try{open=localStorage.getItem(KEY)==='1'}catch(e){}
+const max=Math.max(...U.map(u=>u[3]));
+const S=["भूगोल","इतिहास","समाज-संस्कृति","आर्थिक अवस्था","कोशी प्रदेश","विज्ञान-स्वास्थ्य","वातावरण","UN-सार्क","समसामयिक","योजना-SDG","नेपाली","English","शाब्दिक तर्क","संख्यात्मक तर्क","अशाब्दिक तर्क"];
+document.getElementById('bars').innerHTML=U.map((u,i)=>`<div class="row"><span>${N(u[0])} ${S[i]}</span><span class="bar"><i style="width:${u[3]/max*100}%;background:${u[5]}"></i></span><b>${N(u[3]*2)}</b></div>`).join('');
+function link(f,on,t){return on?`<button class="btn r" type="button" data-f="${f}" data-t="${t}">PDF पढ्नुहोस्</button><button class="btn dl" type="button" data-d="${f}" data-t="${t}" hidden>डाउनलोड</button>`:`<a class="btn r" aria-disabled="true">प्रोमो कोडले खुल्छ</a>`}
+function draw(){
+document.getElementById('grid').innerHTML=U.map((u,i)=>{const on=i===0||open;return `<article class="card ${on?'':'locked'}"><div class="top" style="background:${u[5]}"><span class="num">${N(u[0])}</span><small>एकाइ ${N(u[0])} ${i===0?'<span class="tag free">निःशुल्क</span>':on?'':'<span class="tag lk">लक</span>'}</small><h3>${u[1]}</h3></div><div class="body"><p class="en">${u[2]}</p><div class="chips"><span class="m">${N(u[3]*2)} अङ्क</span><span>${N(u[3])} प्रश्न</span><span>${N(u[4].toLocaleString('en-IN'))} प्रश्नोत्तर</span></div><div class="act">${link(u[6],on,'एकाइ '+N(u[0])+' '+u[1])}</div></div></article>`}).join('');
+document.getElementById('big').innerHTML=B.map(b=>`<article class="card ${open?'':'locked'}"><div class="top" style="background:${b[2]}"><small>${b[4]} ${open?'':'<span class="tag lk">लक</span>'}</small><h3>${b[0]}</h3></div><div class="body"><p class="en">${b[1]}</p><div class="act">${link(b[3],open,b[0])}</div></div></article>`).join('');
+showDl();
+document.getElementById('lockh').textContent=open?'सबै सामग्री खुला छ।':'पहिलो एकाइ निःशुल्क। बाँकी सबै प्रोमो कोडले खुल्छ।';
+}
+let dls=true;
+function showDl(){document.querySelectorAll('[data-d]').forEach(b=>b.hidden=!dls)}
+const V=document.getElementById('viewer'),cv=document.getElementById('cv'),vt=document.getElementById('vt'),pg=document.getElementById('pg'),vs=document.getElementById('vs'),vdl=document.getElementById('vdl');
+let doc=null,cur=1,zoom=1,curF='',curT='',busy=false,want=0;
+const cache={};
+async function getBlob(f){if(cache[f])return cache[f];const u=new URL(f,document.baseURI).href;const r=await fetch(u,{credentials:'same-origin'});if(!r.ok)throw new Error('HTTP '+r.status+' '+u);const total=+r.headers.get('Content-Length')||0;if(!r.body||!r.body.getReader){cache[f]=await r.blob();return cache[f]}const rd=r.body.getReader();const parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;vs.textContent='लोड हुँदै… '+N((got/1048576).toFixed(1))+' MB'+(total?' / '+N((total/1048576).toFixed(1))+' MB':'')}cache[f]=new Blob(parts,{type:'application/pdf'});return cache[f]}
+async function render(){if(!doc)return;if(busy){want=1;return}busy=true;const p=await doc.getPage(cur);const w=Math.min(document.getElementById('vb').clientWidth-16,1100)*zoom;const base=p.getViewport({scale:1});const vp=p.getViewport({scale:w/base.width*(window.devicePixelRatio||1)});cv.width=vp.width;cv.height=vp.height;cv.style.width=(vp.width/(window.devicePixelRatio||1))+'px';await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;pg.textContent=N(cur)+' / '+N(doc.numPages);busy=false;if(want){want=0;render()}}
+async function openPdf(f,t){curF=f;curT=t;vt.textContent=t;V.hidden=false;document.body.style.overflow='hidden';cv.width=0;vs.hidden=false;vs.textContent='लोड हुँदै…';vdl.hidden=!dls;
+let step='fetch';
+try{const b=await getBlob(f);step='pdfjs';if(!window.pdfjsLib)throw new Error('PDF reader library did not load');doc=await pdfjsLib.getDocument({data:new Uint8Array(await b.arrayBuffer()),isEvalSupported:false,disableFontFace:false}).promise;cur=1;zoom=1;vs.hidden=true;step='render';await render()}catch(e){console.error(e);vs.textContent='PDF खोल्न सकिएन ('+step+': '+((e&&e.message)||e)+')। पृष्ठ रिलोड गरेर फेरि प्रयास गर्नुहोस्।'}}
+function closeV(){V.hidden=true;document.body.style.overflow='';doc=null}
+function save(f,t,btn){const a=document.createElement('a');a.href=f;a.download='Nasu-'+f;document.body.appendChild(a);a.click();a.remove()}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-f]');if(o){openPdf(o.dataset.f,o.dataset.t);return}const d=e.target.closest('[data-d]');if(d)save(d.dataset.d,d.dataset.t,d)});
+document.getElementById('vx').onclick=closeV;
+document.getElementById('vp').onclick=()=>{if(doc&&cur>1){cur--;render();document.getElementById('vb').scrollTop=0}};
+document.getElementById('vn').onclick=()=>{if(doc&&cur<doc.numPages){cur++;render();document.getElementById('vb').scrollTop=0}};
+document.getElementById('zi').onclick=()=>{zoom=Math.min(2.5,zoom+.25);render()};
+document.getElementById('zo').onclick=()=>{zoom=Math.max(.5,zoom-.25);render()};
+vdl.onclick=()=>save(curF,curT,vdl);
+document.getElementById('go').addEventListener('change',e=>{const n=parseInt(e.target.value,10);if(doc&&n>=1&&n<=doc.numPages){cur=n;render()}e.target.value=''});
+addEventListener('keydown',e=>{if(V.hidden)return;if(e.key==='Escape')closeV();if(e.key==='ArrowRight')document.getElementById('vn').click();if(e.key==='ArrowLeft')document.getElementById('vp').click()});
+const rv=new ResizeObserver(()=>{if(!V.hidden)render()});rv.observe(document.getElementById('vb'));
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+draw();
+dls=true;showDl();
+document.getElementById('f').addEventListener('submit',e=>{
+e.preventDefault();
+const m=document.getElementById('msg');
+const v=document.getElementById('code').value.trim().toLowerCase();
+if(v==='sagar'){open=true;try{localStorage.setItem(KEY,'1')}catch(x){}m.className='ok';m.textContent='धन्यवाद! सबै PDF अनलक भए।';draw();document.getElementById('units').scrollIntoView({behavior:'smooth'})}
+else{m.className='bad';m.textContent='प्रोमो कोड मिलेन। फेरि प्रयास गर्नुहोस्।'}
+});
+}
+</script>
+</body>
+</html>
