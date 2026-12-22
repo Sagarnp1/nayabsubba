@@ -255,6 +255,7 @@ draw();
 dls=true;showDl();
 /* One-time codes: only SHA-256 hashes are stored here, never the codes.
    On first use a public counter is incremented; only the first redeemer gets value 1. */
+const PERM='50afe4884548838b9ec6ba555fb6e0be1b01f4df387c59b26643c54c5177386c';
 const ONCE=['51347d7f824236edfe3f6918dcc2a93680fc56800f90ae7a8f3eb688687da3c7'];
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
 function unlockNow(m,txt){open=true;try{localStorage.setItem(KEY,'1')}catch(x){}m.className='ok';m.textContent=txt;draw();document.getElementById('units').scrollIntoView({behavior:'smooth'})}
@@ -262,8 +263,9 @@ document.getElementById('f').addEventListener('submit',async e=>{
 e.preventDefault();
 const m=document.getElementById('msg'),btn=e.target.querySelector('button');
 const raw=document.getElementById('code').value.trim();
-if(raw.toLowerCase()==='sagar'){unlockNow(m,'धन्यवाद! सबै PDF अनलक भए।');return}
 let h='';try{h=await sha(raw)}catch(x){}
+let hl='';try{hl=await sha(raw.toLowerCase())}catch(x){}
+if(hl===PERM){unlockNow(m,'धन्यवाद! सबै PDF अनलक भए।');return}
 if(!ONCE.includes(h)){m.className='bad';m.textContent='प्रोमो कोड मिलेन। फेरि प्रयास गर्नुहोस्।';return}
 btn.disabled=true;m.className='';m.textContent='कोड जाँच हुँदै…';
 try{
