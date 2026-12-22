@@ -253,12 +253,28 @@ const rv=new ResizeObserver(()=>{if(!V.hidden)render()});rv.observe(document.get
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 draw();
 dls=true;showDl();
-document.getElementById('f').addEventListener('submit',e=>{
+/* One-time codes: only SHA-256 hashes are stored here, never the codes.
+   On first use a public counter is incremented; only the first redeemer gets value 1. */
+const ONCE=['51347d7f824236edfe3f6918dcc2a93680fc56800f90ae7a8f3eb688687da3c7'];
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+function unlockNow(m,txt){open=true;try{localStorage.setItem(KEY,'1')}catch(x){}m.className='ok';m.textContent=txt;draw();document.getElementById('units').scrollIntoView({behavior:'smooth'})}
+document.getElementById('f').addEventListener('submit',async e=>{
 e.preventDefault();
-const m=document.getElementById('msg');
-const v=document.getElementById('code').value.trim().toLowerCase();
-if(v==='sagar'){open=true;try{localStorage.setItem(KEY,'1')}catch(x){}m.className='ok';m.textContent='धन्यवाद! सबै PDF अनलक भए।';draw();document.getElementById('units').scrollIntoView({behavior:'smooth'})}
-else{m.className='bad';m.textContent='प्रोमो कोड मिलेन। फेरि प्रयास गर्नुहोस्।'}
+const m=document.getElementById('msg'),btn=e.target.querySelector('button');
+const raw=document.getElementById('code').value.trim();
+if(raw.toLowerCase()==='sagar'){unlockNow(m,'धन्यवाद! सबै PDF अनलक भए।');return}
+let h='';try{h=await sha(raw)}catch(x){}
+if(!ONCE.includes(h)){m.className='bad';m.textContent='प्रोमो कोड मिलेन। फेरि प्रयास गर्नुहोस्।';return}
+btn.disabled=true;m.className='';m.textContent='कोड जाँच हुँदै…';
+try{
+const key=(await sha('nasu-once:'+raw)).slice(0,40);
+const r=await fetch('https://abacus.jasoncameron.dev/hit/nayabsubba-once/'+key,{cache:'no-store'});
+if(!r.ok)throw new Error('HTTP '+r.status);
+const j=await r.json();
+if(j.value===1)unlockNow(m,'धन्यवाद! एक-पटके कोड स्वीकार भयो — सबै PDF अनलक भए। (यो कोड अब अरूका लागि समाप्त भयो)');
+else{m.className='bad';m.textContent='यो एक-पटके कोड पहिले नै प्रयोग भइसकेको छ — म्याद सकियो।'}
+}catch(x){m.className='bad';m.textContent='कोड जाँच गर्न सकिएन। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।'}
+finally{btn.disabled=false}
 });
 }
 </script>
