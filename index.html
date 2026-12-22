@@ -77,6 +77,10 @@ input::placeholder{color:#9fb0dc}
 .tips b{display:block;font-size:19px}
 [hidden]{display:none!important}
 .btn.dl{background:var(--blue);color:#fff}
+.lang{display:inline-flex;border:2px solid var(--blue);border-radius:12px;overflow:hidden;margin:0 0 22px}
+.lang button{min-height:46px;padding:0 20px;border:0;background:transparent;color:var(--ink);font:700 17px Mukta,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 #viewer{position:fixed;inset:0;z-index:20;background:#0b1020;color:#fff;display:flex;flex-direction:column}
 #viewer[hidden]{display:none}
 .vbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px max(2vw,12px);background:var(--blue)}
@@ -143,7 +147,8 @@ footer p{margin:4px 0;opacity:.9}
 <section class="band" id="units">
 <div class="wrap">
 <h2 class="sec">एकाइअनुसार नोट र प्रश्नोत्तर</h2>
-<p class="sub">प्रत्येक PDF: रङ्गीन सारांश नोट → उत्तर दायाँपट्टि भएका ५००+ प्रश्न (सजिलो, मध्यम, कठिन)। रातो चिप = परीक्षामा आउने अङ्क।</p>
+<p class="sub">प्रत्येक PDF: रङ्गीन सारांश नोट → उत्तर दायाँपट्टि भएका ५००+ प्रश्न (सजिलो, मध्यम, कठिन)। रातो चिप = परीक्षामा आउने अङ्क। सबै नोट अब अङ्ग्रेजीमा पनि छन् — तलको बटनबाट भाषा छान्नुहोस्।</p>
+<div class="lang" role="group" aria-label="नोटको भाषा / Notes language"><button type="button" data-lang="ne">नेपाली नोट</button><button type="button" data-lang="en">English Notes</button></div>
 <div class="grid" id="grid"></div>
 </div>
 </section>
@@ -221,15 +226,18 @@ const B=[
 ["सम्पूर्ण बन्डल — भाग १","सामान्य ज्ञानका सबै १२ एकाइ (१.१–१.१२), बुकमार्क सहित","#c8102e","all-1.pdf","२८४ पृष्ठ"],
 ["सम्पूर्ण बन्डल — भाग २","बौद्धिक परीक्षणका ३ एकाइ (२.१–२.३) र मोडेल सेट १–२०","#9f1239","all-2.pdf","२६२ पृष्ठ"]];
 const KEY='nasu-unlocked';
+let lang='ne';try{if(localStorage.getItem('nasu-lang')==='en')lang='en'}catch(e){}
+const LF=f=>lang==='en'?f.replace('.pdf','-en.pdf'):f;
 let open=false;
 try{open=localStorage.getItem(KEY)==='1'}catch(e){}
 const max=Math.max(...U.map(u=>u[3]));
 const S=["भूगोल","इतिहास","समाज-संस्कृति","आर्थिक अवस्था","कोशी प्रदेश","विज्ञान-स्वास्थ्य","वातावरण","UN-सार्क","समसामयिक","योजना-SDG","नेपाली","English","शाब्दिक तर्क","संख्यात्मक तर्क","अशाब्दिक तर्क"];
 document.getElementById('bars').innerHTML=U.map((u,i)=>`<div class="row"><span>${N(u[0])} ${S[i]}</span><span class="bar"><i style="width:${u[3]/max*100}%;background:${u[5]}"></i></span><b>${N(u[3]*2)}</b></div>`).join('');
-function link(f,on,t){return on?`<button class="btn r" type="button" data-f="${f}" data-t="${t}">PDF पढ्नुहोस्</button><button class="btn dl" type="button" data-d="${f}" data-t="${t}" hidden>डाउनलोड</button>`:`<a class="btn r" aria-disabled="true">प्रोमो कोडले खुल्छ</a>`}
+function link(f,on,t,en){return on?`<button class="btn r" type="button" data-f="${f}" data-t="${t}">${en?'Read PDF':'PDF पढ्नुहोस्'}</button><button class="btn dl" type="button" data-d="${f}" data-t="${t}" hidden>${en?'Download':'डाउनलोड'}</button>`:`<a class="btn r" aria-disabled="true">${en?'Unlock with promo code':'प्रोमो कोडले खुल्छ'}</a>`}
 function draw(){
-document.getElementById('grid').innerHTML=U.map((u,i)=>{const on=i===0||open;return `<article class="card ${on?'':'locked'}"><div class="top" style="background:${u[5]}"><span class="num">${N(u[0])}</span><small>एकाइ ${N(u[0])} ${i===0?'<span class="tag free">निःशुल्क</span>':on?'':'<span class="tag lk">लक</span>'}</small><h3>${u[1]}</h3></div><div class="body"><p class="en">${u[2]}</p><div class="chips"><span class="m">${N(u[3]*2)} अङ्क</span><span>${N(u[3])} प्रश्न</span><span>${N(u[4].toLocaleString('en-IN'))} प्रश्नोत्तर</span></div><div class="act">${link(u[6],on,'एकाइ '+N(u[0])+' '+u[1])}</div></div></article>`}).join('');
+document.getElementById('grid').innerHTML=U.map((u,i)=>{const on=i===0||open;return `<article class="card ${on?'':'locked'}"><div class="top" style="background:${u[5]}"><span class="num">${N(u[0])}</span><small>एकाइ ${N(u[0])} ${i===0?'<span class="tag free">निःशुल्क</span>':on?'':'<span class="tag lk">लक</span>'}</small><h3>${u[1]}</h3></div><div class="body"><p class="en">${u[2]}${lang==='en'?' • <b>English notes</b>':''}</p><div class="chips"><span class="m">${N(u[3]*2)} अङ्क</span><span>${N(u[3])} प्रश्न</span><span>${N(u[4].toLocaleString('en-IN'))} प्रश्नोत्तर</span></div><div class="act">${lang==='en'?link(LF(u[6]),on,'Unit '+u[0]+' '+u[2]+' (English)',1):link(u[6],on,'एकाइ '+N(u[0])+' '+u[1])}</div></div></article>`}).join('');
 document.getElementById('big').innerHTML=B.map(b=>`<article class="card ${open?'':'locked'}"><div class="top" style="background:${b[2]}"><small>${b[4]} ${open?'':'<span class="tag lk">लक</span>'}</small><h3>${b[0]}</h3></div><div class="body"><p class="en">${b[1]}</p><div class="act">${link(b[3],open,b[0])}</div></div></article>`).join('');
+document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
 showDl();
 document.getElementById('lockh').textContent=open?'सबै सामग्री खुला छ।':'पहिलो एकाइ निःशुल्क। बाँकी सबै प्रोमो कोडले खुल्छ।';
 }
@@ -240,12 +248,12 @@ let doc=null,cur=1,zoom=1,curF='',curT='',busy=false,want=0;
 const cache={};
 async function getBlob(f){if(cache[f])return cache[f];const u=new URL(f,document.baseURI).href;const r=await fetch(u,{credentials:'same-origin'});if(!r.ok)throw new Error('HTTP '+r.status+' '+u);const total=+r.headers.get('Content-Length')||0;if(!r.body||!r.body.getReader){cache[f]=await r.blob();return cache[f]}const rd=r.body.getReader();const parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;vs.textContent='लोड हुँदै… '+N((got/1048576).toFixed(1))+' MB'+(total?' / '+N((total/1048576).toFixed(1))+' MB':'')}cache[f]=new Blob(parts,{type:'application/pdf'});return cache[f]}
 async function render(){if(!doc)return;if(busy){want=1;return}busy=true;const p=await doc.getPage(cur);const w=Math.min(document.getElementById('vb').clientWidth-16,1100)*zoom;const base=p.getViewport({scale:1});const vp=p.getViewport({scale:w/base.width*(window.devicePixelRatio||1)});cv.width=vp.width;cv.height=vp.height;cv.style.width=(vp.width/(window.devicePixelRatio||1))+'px';await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;pg.textContent=N(cur)+' / '+N(doc.numPages);busy=false;if(want){want=0;render()}}
-async function openPdf(f,t){curF=f;curT=t;vt.textContent=t;V.hidden=false;document.body.style.overflow='hidden';cv.width=0;vs.hidden=false;vs.textContent='लोड हुँदै…';vdl.hidden=!dls;
+async function openPdf(f,t){curF=f;curT=t;vt.textContent=t;V.hidden=false;document.body.style.overflow='hidden';cv.width=0;vs.hidden=false;vs.textContent='लोड हुँदै…';vdl.hidden=!dls;vdl.textContent=lang==='en'?'Download':'डाउनलोड';document.getElementById('vx').textContent=lang==='en'?'Close':'बन्द';
 let step='fetch';
 try{const b=await getBlob(f);step='pdfjs';if(!window.pdfjsLib)throw new Error('PDF reader library did not load');doc=await pdfjsLib.getDocument({data:new Uint8Array(await b.arrayBuffer()),isEvalSupported:false,disableFontFace:false}).promise;cur=1;zoom=1;vs.hidden=true;step='render';await render()}catch(e){console.error(e);vs.textContent='PDF खोल्न सकिएन ('+step+': '+((e&&e.message)||e)+')। पृष्ठ रिलोड गरेर फेरि प्रयास गर्नुहोस्।'}}
 function closeV(){V.hidden=true;document.body.style.overflow='';doc=null}
 function save(f,t,btn){const a=document.createElement('a');a.href=f;a.download='Nasu-'+f;document.body.appendChild(a);a.click();a.remove()}
-document.addEventListener('click',e=>{const o=e.target.closest('[data-f]');if(o){openPdf(o.dataset.f,o.dataset.t);return}const d=e.target.closest('[data-d]');if(d)save(d.dataset.d,d.dataset.t,d)});
+document.addEventListener('click',e=>{const lg=e.target.closest('[data-lang]');if(lg){lang=lg.dataset.lang;try{localStorage.setItem('nasu-lang',lang)}catch(_){}draw();return}const o=e.target.closest('[data-f]');if(o){openPdf(o.dataset.f,o.dataset.t);return}const d=e.target.closest('[data-d]');if(d)save(d.dataset.d,d.dataset.t,d)});
 document.getElementById('vx').onclick=closeV;
 document.getElementById('vp').onclick=()=>{if(doc&&cur>1){cur--;render();document.getElementById('vb').scrollTop=0}};
 document.getElementById('vn').onclick=()=>{if(doc&&cur<doc.numPages){cur++;render();document.getElementById('vb').scrollTop=0}};
